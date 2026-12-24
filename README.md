@@ -11,8 +11,8 @@
 
 | Task | Project Name | Level | Status |
 |---|---|---|---|
-| Task 2 | BMI Calculator | Advanced | In Progress |
-| Task 3 | Random Password Generator | Advanced | Pending |
+| Task 2 | BMI Calculator | Advanced | Completed |
+| Task 3 | Random Password Generator | Advanced | Completed |
 | Task 4 | Weather Application | Advanced | Pending |
 
 ## Technologies Used
