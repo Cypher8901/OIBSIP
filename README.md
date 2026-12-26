@@ -13,7 +13,7 @@
 |---|---|---|---|
 | Task 2 | BMI Calculator | Advanced | Completed |
 | Task 3 | Random Password Generator | Advanced | Completed |
-| Task 4 | Weather Application | Advanced | Pending |
+| Task 4 | Weather Application | Advanced | In Progress |
 
 ## Technologies Used
 
