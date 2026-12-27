@@ -281,3 +281,33 @@ def get_weather(location):
         "hourly": forecast["hourly"],
         "daily": forecast["daily"]
     }
+
+def detect_location():
+    data = request_data(
+        "https://ipinfo.io/json",
+        {}
+    )
+
+    city = data.get("city")
+    country = data.get("country")
+
+    if not city or not country:
+        raise WeatherError(
+            "Unable to detect location. Enter a city manually."
+        )
+
+    return f"{city},{country}"
+
+def download_weather_icon(icon_url):
+    try:
+        response = requests.get(
+            icon_url,
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        return response.content
+
+    except requests.exceptions.RequestException:
+        return None
