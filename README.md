@@ -14,6 +14,7 @@
 | Task 2 | BMI Calculator | Advanced | Completed |
 | Task 3 | Random Password Generator | Advanced | Completed |
 | Task 4 | Weather Application | Advanced | Completed |
+| Task 5 | Chat Application | Advanced | In Progress |
 
 ## Technologies Used
 

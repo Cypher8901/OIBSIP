@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>General | Orbit Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="chat-page">
+  <main class="chat-shell" data-username="{{ username }}">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">O</span> Orbit Chat</div>
+      <p class="eyebrow">ROOM</p>
+      <div class="room"># &nbsp; General</div>
+      <div class="profile">
+        <div class="avatar">{{ username[0]|upper }}</div>
+        <div><strong>{{ username }}</strong><small>Signed in</small></div>
+      </div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf }}">
+        <button class="secondary" type="submit">Log out</button>
+      </form>
+    </aside>
+    <section class="conversation" aria-label="Chat">
+      <header class="chat-header">
+        <div><h1># General</h1><p class="muted">Live conversation</p></div>
+        <span id="connection" class="connection">Connecting…</span>
+      </header>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <p id="error" class="error chat-error" role="alert"></p>
+      <form id="message-form" class="composer">
+        <input id="message" aria-label="Message" placeholder="Write a message…" maxlength="1000" required>
+        <button id="send" type="submit" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
