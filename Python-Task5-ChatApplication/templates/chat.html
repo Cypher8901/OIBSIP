@@ -1,40 +1,246 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>General | Orbit Chat</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>General | Orbit Chat</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body class="chat-page">
-  <main class="chat-shell" data-username="{{ username }}">
-    <aside class="sidebar">
-      <div class="brand"><span class="brand-icon">O</span> Orbit Chat</div>
-      <p class="eyebrow">ROOM</p>
-      <div class="room"># &nbsp; General</div>
-      <div class="profile">
-        <div class="avatar">{{ username[0]|upper }}</div>
-        <div><strong>{{ username }}</strong><small>Signed in</small></div>
-      </div>
-      <form method="post" action="{{ url_for('logout') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf }}">
-        <button class="secondary" type="submit">Log out</button>
-      </form>
-    </aside>
-    <section class="conversation" aria-label="Chat">
-      <header class="chat-header">
-        <div><h1># General</h1><p class="muted">Live conversation</p></div>
-        <span id="connection" class="connection">Connecting…</span>
-      </header>
-      <div id="messages" class="messages" aria-live="polite"></div>
-      <p id="error" class="error chat-error" role="alert"></p>
-      <form id="message-form" class="composer">
-        <input id="message" aria-label="Message" placeholder="Write a message…" maxlength="1000" required>
-        <button id="send" type="submit" disabled>Send</button>
-      </form>
-    </section>
-  </main>
-  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
-  <script src="{{ url_for('static', filename='chat.js') }}"></script>
+
+    <main class="chat-shell"
+          data-username="{{ username }}">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <!-- Application logo -->
+            <div class="brand">
+                <span class="brand-icon">O</span>
+                Orbit Chat
+            </div>
+
+            <!-- Available chat rooms -->
+            <p class="eyebrow">ROOMS</p>
+
+            <nav id="rooms"
+                 class="room-list"
+                 aria-label="Chat rooms">
+            </nav>
+
+            <!-- Create new room -->
+            <form id="room-form" class="room-form">
+
+                <label for="room-name">
+                    Create a room
+                </label>
+
+                <input
+                    type="text"
+                    id="room-name"
+                    placeholder="e.g. Study Group"
+                    maxlength="30"
+                    required
+                >
+
+                <button
+                    id="create-room"
+                    type="submit"
+                    class="secondary"
+                    disabled>
+                    + Create room
+                </button>
+
+            </form>
+
+            <!-- User profile -->
+            <div class="profile">
+
+                <div class="avatar">
+                    {{ username[0]|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>Signed in</small>
+                </div>
+
+            </div>
+
+            <!-- Logout button -->
+            <form method="post"
+                  action="{{ url_for('logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf }}">
+
+                <button class="secondary"
+                        type="submit">
+                    Log out
+                </button>
+
+            </form>
+
+        </aside>
+
+        <!-- Main conversation section -->
+        <section class="conversation"
+                 aria-label="Chat">
+
+            <!-- Chat header -->
+            <header class="chat-header">
+
+                <div>
+
+                    <h1 id="room-title">
+                        # General
+                    </h1>
+
+                    <p class="muted">
+                        Live conversation
+                    </p>
+
+                </div>
+
+                <!-- Connection status -->
+                <span id="connection"
+                      class="connection">
+                    Connecting...
+                </span>
+
+            </header>
+
+            <!-- New message notification -->
+            <div id="notification"
+                 class="notification"
+                 role="status"
+                 hidden>
+
+                <span id="notification-text">
+                </span>
+
+                <button
+                    id="dismiss-notification"
+                    type="button">
+                    Dismiss
+                </button>
+
+            </div>
+
+            <!-- Chat messages -->
+            <div id="messages"
+                 class="messages"
+                 aria-live="polite">
+            </div>
+
+            <!-- Error messages -->
+            <p id="error"
+               class="error chat-error"
+               role="alert">
+            </p>
+
+            <!-- Emoji shortcuts -->
+            <div class="emoji-bar">
+
+                <span>Emoji shortcuts:</span>
+
+                <button type="button"
+                        data-emoji=":smile:"
+                        title=":smile:">
+                    😄
+                </button>
+
+                <button type="button"
+                        data-emoji=":heart:"
+                        title=":heart:">
+                    ❤️
+                </button>
+
+                <button type="button"
+                        data-emoji=":thumbs_up:"
+                        title=":thumbs_up:">
+                    👍
+                </button>
+
+                <button type="button"
+                        data-emoji=":laugh:"
+                        title=":laugh:">
+                    😂
+                </button>
+
+                <button type="button"
+                        data-emoji=":fire:"
+                        title=":fire:">
+                    🔥
+                </button>
+
+                <button type="button"
+                        data-emoji=":wave:"
+                        title=":wave:">
+                    👋
+                </button>
+
+                <button type="button"
+                        data-emoji=":party:"
+                        title=":party:">
+                    🎉
+                </button>
+
+                <button type="button"
+                        data-emoji=":cool:"
+                        title=":cool:">
+                    😎
+                </button>
+
+            </div>
+
+            <!-- Message input -->
+            <form id="message-form"
+                  class="composer">
+
+                <input
+                    type="text"
+                    id="message"
+                    aria-label="Message"
+                    placeholder="Write a message..."
+                    maxlength="1000"
+                    autocomplete="off"
+                    required
+                >
+
+                <button
+                    id="send"
+                    type="submit"
+                    disabled>
+                    Send
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Socket.IO library -->
+    <script
+        src="https://cdn.socket.io/4.7.5/socket.io.min.js"
+        crossorigin="anonymous">
+    </script>
+
+    <!-- Chat functionality -->
+    <script
+        src="{{ url_for('static', filename='chat.js') }}">
+    </script>
+
 </body>
+
 </html>
